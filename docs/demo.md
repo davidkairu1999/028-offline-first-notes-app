@@ -19,3 +19,7 @@
 - [Actual offline state after offline editing and reload](screenshots/offline-proof.png)
 
 Do not put personal notes in public screenshots. The app has no remote sync, encryption or backup. Publication/Actions/live URL evidence belongs in the project report after release verification.
+
+## Verified release checkpoint
+
+The public repository, tested application SHA, successful workflow and verified live demonstration are recorded in [the release checkpoint](release.md). Application status is **Implemented**; personal learning remains pending.

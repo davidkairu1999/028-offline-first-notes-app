@@ -43,3 +43,7 @@ At **375, 768 and 1440 pixels**, tests verified keyboard skip-link focus, no doc
 Actual Vite output: HTML **0.63 kB** / gzip **0.39 kB**; CSS **12.10 kB** / gzip **3.43 kB**; JavaScript **233.42 kB** / gzip **73.18 kB**. Generated service worker: **1,360 bytes**. No Lighthouse score or universal performance claim is made.
 
 Remote publication, matching Actions, HTTPS behavior and shared portfolio/index integration remain separate release-owner verification steps. Personal documentation review, walkthrough and independent practice remain pending.
+
+## Verified release checkpoint
+
+The public repository, tested application SHA, successful workflow and verified live demonstration are recorded in [the release checkpoint](release.md). Application status is **Implemented**; personal learning remains pending.

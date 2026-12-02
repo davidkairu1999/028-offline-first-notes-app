@@ -63,3 +63,7 @@ Notes are **unencrypted**, not backed up and not remotely synchronized. Browser 
 [Architecture](docs/architecture.md) · [Verification](docs/verification.md) · [Demo](docs/demo.md) · [Learning](docs/learning-guide.md) · [Project report](docs/project-report.md)
 
 Reserved independent challenge — **not implemented**: validated JSON import/export with preview and explicit conflict handling. Never silently overwrite notes. Personal review, walkthrough and independent practice remain pending.
+
+## Verified release checkpoint
+
+The public repository, tested application SHA, successful workflow and verified live demonstration are recorded in [the release checkpoint](docs/release.md). Application status is **Implemented**; personal learning remains pending.

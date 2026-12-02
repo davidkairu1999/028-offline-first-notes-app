@@ -1,25 +1,70 @@
 # Project 028 — Offline-First Notes App
 
-Date: 2026-12-02. Status: LOCAL QA PASS; PUBLICATION PENDING. Personal learning remains pending.
+**PASS — Implemented. Personal learning remains pending; this is not Completed.**
+
+Verification date: 2026-12-02.
+
+## Published application evidence
+
+- Public repository: [028-offline-first-notes-app](https://github.com/davidkairu1999/028-offline-first-notes-app).
+- Verified application commit: [`db3fb000eed2cf9c697c12f6e7535861b461585e`](https://github.com/davidkairu1999/028-offline-first-notes-app/commit/db3fb000eed2cf9c697c12f6e7535861b461585e).
+- Matching successful validation/deployment: [GitHub Actions run 46925253365](https://github.com/davidkairu1999/028-offline-first-notes-app/actions/runs/46925253365).
+- Verified live HTTPS demonstration: [Offline-First Notes App](https://davidkairu1999.github.io/028-offline-first-notes-app/).
+- The full 10-test browser suite passed against this live site on 2026-12-02, including project-specific functionality and responsive accessibility.
+
+The application commit above identifies the tested implementation. Later documentation-only checkpoints do not change that implementation. The consolidated batch release ledger records each final published HEAD and its matching workflow, plus the separate portfolio and master-index release SHAs.
 
 ## Implemented scope
 
-Papertrail: React/strict TypeScript notes with UUIDs, UTC timestamps, search/sort, explicit saves, confirmed deletion, retained drafts and IndexedDB schema1 transactions. Runtime validation preserves malformed records; revision guards reject stale edits/deletes. A generated, content-hashed service worker caches only this project's app shell and activates under its repository scope.
+An offline-first notebook with explicit saves, transactional IndexedDB persistence, conflict-aware revisions, and a scoped cached app shell. Offline use requires successful initial installation; personal learning remains pending.
 
-## Engineering decisions
+Technologies: React 19, Strict TypeScript, Vite, CSS, Vitest, React Testing Library, Playwright, axe-core, ESLint, GitHub Actions, IndexedDB, Service Workers, Cache API, fake-indexeddb.
 
-Separate saved records from editable drafts; resolve durable operations on transaction completion; make conflicts visible. Keep app-shell resources in narrowly scoped Cache Storage and notes in IndexedDB. Require successful first online installation before promising offline operation. Use plain text, local artwork, no remote service and synthetic demonstrations.
+## Architecture
 
-## Evidence and publication
+A validated note model separates committed records from editable drafts. IndexedDB readwrite transactions check revisions before mutations and resolve on transaction completion. A generated content-hashed worker caches only the app's static manifest under its exact repository scope.
 
-All seven required local commands passed. Vitest30 tests in3 files; V8 statements90.84%(258/284), branches84.40%(157/186), functions86.07%(68/79), lines96.50%(138/143). Playwright10 tests passed, including actual offline reload/edit/save/reload/online recovery and unrelated-cache/scope isolation. Zero axe findings, overflow or unexpected browser errors at375/768/1440px. Audit0 known findings. Build JS233.42kB/gzip73.18kB;CSS12.10kB/gzip3.43kB;worker1360bytes. Repository, final SHA, matching workflow, verified live URL, portfolio integration and master-index update are pending release-owner verification. See verification.md for actual measured results and demo.md for reproducible steps/screenshots.
+## Engineering challenges
 
-## Draft résumé evidence
+- Retaining drafts and committed data during unavailable storage, quota aborts, malformed records, and stale edits.
+- Proving actual offline reload, editing, saving, and recovery after successful app-shell installation.
+- Handling failed or stalled worker activation while preserving unrelated applications and caches.
 
-“Built an offline-first React notebook with transactional IndexedDB persistence, runtime schema validation, conflict-aware revisions and a scoped service-worker app shell; verified offline reload and editing with browser network simulation.”
+## Technical decisions
 
-This describes implemented engineering evidence, not personal mastery, production adoption or universal browser guarantees.
+- Keep explicit saves and transaction revision checks rather than advertising autosave or automatic conflict merging.
+- Separate note data in IndexedDB from narrowly scoped static assets in Cache Storage.
+- Observe worker activation with a bounded failure path; leave validated JSON import/export for independent practice.
 
-## Pending challenge and limitations
+## Verification evidence
 
-Reserved, not implemented: validated JSON import/export with preview and explicit conflict handling; never silently overwrite notes. Personal review, walkthrough and independent change remain pending. Initial loading needs connectivity; browser eviction can remove data/caches. Notes are unencrypted, unbacked-up and not remotely synchronized. No autosave or large-dataset optimization is advertised.
+- 30 unit/component tests in 3 files and 10 production Chromium tests passed.
+- V8 coverage: 90.84% statements, 84.40% branches, 86.07% functions, and 96.50% lines.
+- Actual offline reload/edit/save/reload and online recovery passed; unrelated-cache preservation and scope isolation verified; zero axe violations at 375/768/1440px.
+- Clean install, lint, strict typecheck, production build, and audit passed with zero reported dependency vulnerabilities.
+
+All required local commands ran: `npm ci`, `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, `npm run test:e2e`, `npm audit`. Coverage is measured unit/component coverage within each documented source scope; browser-only behavior is additional evidence. Automated accessibility checks do not establish full WCAG compliance.
+
+Actual functioning-application screenshots: [375px](screenshots/notes-375.png) · [768px](screenshots/notes-768.png) · [1440px](screenshots/notes-1440.png).
+
+## Documentation
+
+[Setup](../README.md), [architecture](architecture.md), [verification and production asset sizes](verification.md), [demo](demo.md), [learning guide](learning-guide.md), [release checkpoint](release.md).
+
+## Limitations
+
+Offline use requires initial connectivity and successful app-shell installation. Browser storage can be evicted and is unencrypted. There is no remote synchronization or backup.
+
+## Reserved independent challenge
+
+Add validated JSON import/export with preview and explicit conflict handling; never silently overwrite notes. **Unimplemented and reserved for the learner.**
+
+- Pending personal review: IndexedDB schema versions, transaction completion, runtime validation, and revision conflicts.
+- Pending personal walkthrough: scoped worker installation, cache isolation, offline verification, and retained drafts.
+- Pending independent practice: validated JSON import/export with preview and explicit conflict handling.
+
+Documentation review: **pending**. Personal code walkthrough: **pending**. Independently implemented change: **pending**. No personal mastery or real commercial impact is claimed.
+
+## Evidence-based draft résumé bullet
+
+Built offline-first notes app using React and strict TypeScript; a validated note model separates committed records from editable drafts. IndexedDB readwrite transactions check revisions before mutations and resolve on transaction completion. A generated content-hashed worker caches only the app's static manifest under its exact repository scope. Verified with 30 unit/component tests, 10 production-browser tests, responsive accessibility scans and a successful GitHub Pages deployment. This draft describes engineering evidence, not completed personal study.
